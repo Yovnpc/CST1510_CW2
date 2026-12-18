@@ -145,7 +145,7 @@ def make_map(df, show_zones=True, minimum_zone_magnitude=4.0):
 
 
 def main():
-    st.set_page_config(page_title="Earthquake World Map", page_icon="🌍", layout="wide")
+    st.set_page_config(page_title="Earthquake Map", page_icon="assets/quake.png", layout="wide")
     require_login()
     st.title("🌍 Earthquake World Map")
     st.caption("Explore the earthquake locations stored in your database. This is not a live feed.")

@@ -8,7 +8,7 @@ from app_model.db import connect_database
 from app_model.records import count_records, get_all_records, get_columns, search_records
 from app_model.session import require_login
 
-st.set_page_config(page_title="Data", layout="wide")
+st.set_page_config(page_title="Data", layout="wide",page_icon="assets/Www.png")
 require_login() # Only allow logged-in users to view the data
 
 st.title("Data")

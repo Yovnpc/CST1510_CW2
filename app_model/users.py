@@ -14,7 +14,7 @@ import bcrypt
 
 
 MAX_FAILED_ATTEMPTS = 3
-LOCKOUT_SECONDS = 5 * 60
+LOCKOUT_SECONDS = 5 * 60   #60 * how many minutes for timeout. easier to edit this way
 
 
 # ---- passwords (Week 9) -----------------------------------------------------

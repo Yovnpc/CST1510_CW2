@@ -9,7 +9,7 @@ from app_model.db import connect_database
 from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
 from app_model.session import require_login
 
-st.set_page_config(page_title="Manage", layout="wide")
+st.set_page_config(page_title="Manage", layout="wide",page_icon="assets/write.png")
 require_login()
 
 st.title("Manage the data")

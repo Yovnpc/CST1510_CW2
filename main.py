@@ -31,7 +31,7 @@ if st.session_state["logged_in"]:
     if st.button("Log out"):
         log_out()
         st.rerun()
-elif st.session_state.get("otp_pending"):                             #######
+elif st.session_state.get("otp_pending"):                             
     pending = st.session_state["otp_pending"]
 
     # Cancel or expire the OTP challenge.
