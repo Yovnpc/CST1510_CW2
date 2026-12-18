@@ -9,13 +9,13 @@ from app_model.records import count_records, get_all_records, get_columns, searc
 from app_model.session import require_login
 
 st.set_page_config(page_title="Data", layout="wide")
-require_login()
+require_login() # Only allow logged-in users to view the data
 
 st.title("Data")
 conn = connect_database()
 
 try:
-    df = get_all_records(conn)
+    df = get_all_records(conn)  # Read all records from SQLite
 except Exception:          # the records table does not exist yet
     st.info("The database has no data yet. Run `python load_data.py` in the terminal first.")
     st.stop()
@@ -24,12 +24,12 @@ except Exception:          # the records table does not exist yet
 left, right = st.columns([1, 2])
 search_column = left.selectbox("Search in column", get_columns(conn))
 search_text = right.text_input("Contains")
-if search_text:
+if search_text:             # Search only when text is entered
     df = search_records(conn, search_column, search_text)
 
 # sort
 sort_column = st.selectbox("Sort by", df.columns)
-largest_first = st.checkbox("Largest first", value=True)
+largest_first = st.checkbox("Largest first", value=True) # Reverse the sort order when Largest first is selected.
 df = df.sort_values(sort_column, ascending=not largest_first)
 
 st.caption(f"Showing {len(df)} of {count_records(conn)} rows")

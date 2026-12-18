@@ -45,9 +45,9 @@ c3.metric(f"Highest {value}", df[value].max())
 # charts
 left, right = st.columns(2)
 left.subheader(f"Rows per {category}")
-left.bar_chart(df[category].value_counts())
+left.bar_chart(df[category].value_counts())   # Count the records in each category
 right.subheader(f"Average {value} per {category}")
-right.bar_chart(df.groupby(category)[value].mean())
+right.bar_chart(df.groupby(category)[value].mean())  # Calculate the average measure for each category
 
 st.subheader(f"Every row: {value}")
 st.line_chart(df[value].reset_index(drop=True))

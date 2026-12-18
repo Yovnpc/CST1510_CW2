@@ -10,7 +10,7 @@ import requests
 # ---- Settings: the only part you change for your own data ----------------
 
 URL = "https://earthquake.usgs.gov/fdsnws/event/1/query"
-PARAMS = {"format": "geojson", "minmagnitude": 2.5, "limit": 500}
+PARAMS = {"format": "geojson", "minmagnitude": 2.5, "limit": 500}   # Request up to 500 events with magnitude 2.5 or higher
 RECORDS_KEY = "features"                # the key that holds the list of records (None if the reply is already a list)
 
 RENAME = {"id":"id","properties_title":"title","properties_mag":"magnitude","properties_place":"location","geometry_coordinates":"coordinates","properties_types":"ptype"}                       # ugly column name -> short column name

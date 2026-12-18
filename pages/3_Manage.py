@@ -25,7 +25,7 @@ is_number = {c: pd.api.types.is_numeric_dtype(df[c]) for c in columns}
 
 add_tab, edit_tab, delete_tab = st.tabs(["Add a row", "Edit a value", "Delete a row"])
 
-with add_tab:
+with add_tab:            # Collect values for a new record
     with st.form("add_form"):
         values = {}
         for column in columns:
@@ -37,7 +37,7 @@ with add_tab:
             add_record(conn, values)
             st.success("Row added.")
 
-with edit_tab:
+with edit_tab:  # Use the row ID and column to update one value
     row_id = st.number_input("row_id (shown on the Data page)", min_value=1, step=1, key="edit_id")
     column = st.selectbox("Column to change", columns, key="edit_col")
     if is_number[column]:
@@ -52,7 +52,7 @@ with edit_tab:
 
 with delete_tab:
     delete_id = st.number_input("row_id of the row to delete", min_value=1, step=1, key="delete_id")
-    sure = st.checkbox("Yes, delete it for good")
+    sure = st.checkbox("Yes, delete it for good") # confirmation before removing  record
     if st.button("Delete row", disabled=not sure):
         if delete_record(conn, int(delete_id)):
             st.success("Deleted.")
