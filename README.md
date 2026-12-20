@@ -6,6 +6,7 @@
 
 [![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
+[**Live App – Quakewatch**](https://yvnquakewatch.streamlit.app)
 
 <img src="docs/screenshot-dashboard.png" alt="Quakewatch dashboard showing earthquake records and magnitude charts" width="800">
 
@@ -175,6 +176,13 @@ python -m pytest -v
 
 Pytest reports the result of each discovered test. Review any failures before demonstrating the application.
 
+## Deployment
+
+Quakewatch is deployed on Streamlit Community Cloud.
+
+[Access the live application here](https://yvnquakewatch.streamlit.app).
+
+The SQLite database is automatically initialised with earthquake records from the CSV file when the records table does not exist. API keys are securely configured using Streamlit Cloud Secrets.
 ## Author
 
 **Yovan Prakash Cahoolessur** · Student ID: M01154997 · [GitHub](https://github.com/Yovnpc)
