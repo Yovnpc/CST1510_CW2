@@ -13,6 +13,8 @@ from app_model.db import connect_database
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user, password_requirements
+from pathlib import Path
+from app_model.records import load_csv
 
 from app_model.recovery import (
     SECURITY_QUESTIONS, recovery_is_set,
@@ -26,6 +28,11 @@ init_session()
 # Make sure the users table is ready.
 conn = connect_database()
 create_user_table(conn)
+# Load earthquake records if the table does not exist.
+if not conn.execute(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='records'"
+).fetchone():
+    load_csv(conn, Path(__file__).parent / "DATA" / "raw.csv")
 
 st.title("Quakewatch")
 
