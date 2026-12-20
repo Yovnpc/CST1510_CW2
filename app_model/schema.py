@@ -29,7 +29,11 @@ def create_user_table(conn):
             "otp_secret": "TEXT",
             "otp_last_step": "INTEGER NOT NULL DEFAULT -1",
             "otp_failed_attempts": "INTEGER NOT NULL DEFAULT 0",
-            "otp_locked_at": "INTEGER"
+            "otp_locked_at": "INTEGER",
+            "security_question": "TEXT",
+            "security_answer_hash": "TEXT",
+            "recovery_failed_attempts": "INTEGER NOT NULL DEFAULT 0",
+            "recovery_locked_at": "INTEGER"
         }
 
         for name, definition in otp_columns.items():
